@@ -1,0 +1,29 @@
+{
+  "name": "green-electricity",
+  "version": "1.0.0",
+  "description": "An app for comparing local Australian 100% green electricity retailers based on distributor-provided smart meter readings for up to the last 2 years",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChrisHallwright/green-electricity.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/ChrisHallwright/green-electricity/issues"
+  },
+  "homepage": "https://github.com/ChrisHallwright/green-electricity#readme",
+  "devDependencies": {
+    "webpack": "^5.114.2",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.4.1"
+  },
+  "dependencies": {
+    "papaparse": "^5.7.2"
+  }
+}
