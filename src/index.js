@@ -16,7 +16,7 @@ const fileInp = document.querySelector('#usage_file');
 fileInp.addEventListener('change', async (e) => {
   const file = e.target.files[0];
   if (!file) {
-    console.log('failed');
+    console.log('no file chosen');
     return;
   }
 
@@ -27,15 +27,27 @@ fileInp.addEventListener('change', async (e) => {
   const colsPerHour = 60 / minsPerReading;
   const colsPerDay = 24 * colsPerHour;
 
-  const dayData = parsed.data[1];
-  if (dayData[0] === '300') {
-    const day = dayData[1];
-    console.log(day)
-    for (let i = 0; i < 24; i++) {
-      const hrData = dayData.slice(
-        2 + i * colsPerHour, 2 + (i + 1) * colsPerHour);
-      console.log(i + 1, sumReadings(hrData))
+  parsed.data.slice(708, 738).forEach(dayData => {
+    let hrsUsage = [];
+    if (dayData[0] === '300') {
+      const day = dayData[1];
+      for (let i = 0; i < 24; i++) {
+        const hrData = dayData.slice(
+          2 + i * colsPerHour, 2 + (i + 1) * colsPerHour);
+        hrsUsage.push({ 'hr': i, 'kWh': sumReadings(hrData) });
+      }
+      let fourHrs = [], tot;
+      for (let i = 0; i < 6; i++) {
+        tot = 0;
+        for (let j = 0; j < 4; j++) {
+          tot += parseFloat(hrsUsage[i * 4 + j].kWh)
+        }
+        fourHrs.push(tot);
+      }
+      fourHrs = fourHrs.map(tot => Math.round(tot * 100) / 100);
+      console.log(day, fourHrs[0], fourHrs[1], fourHrs[2], fourHrs[3], fourHrs[4], fourHrs[5])
     }
-  }
+  });
+
 
 });
